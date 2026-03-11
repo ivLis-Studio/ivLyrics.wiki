@@ -1,169 +1,76 @@
-# Settings
+# ⚙️ 상세 설정 완벽 가이드
 
-> [한국어](Settings-ko)
-
-Complete guide to configuring ivLyrics.
+ivLyrics는 단순히 가사를 보여주는 것을 넘어 수많은 커스터마이징을 지원합니다. 설정(`Settings`) 패널의 다양한 탭에 있는 항목들을 하나씩 파헤쳐 보겠습니다!
 
 ---
 
-## Accessing Settings
-
-1. Open ivLyrics from the Spotify sidebar
-2. Click the **Settings** button (gear icon) in the bottom right
-
----
-
-## Display Settings
-
-### Lyrics Display
-
-| Setting | Description |
-|---------|-------------|
-| Font Family | Choose the font for lyrics display |
-| Font Size | Adjust the lyrics text size |
-| Line Spacing | Control space between lyrics lines |
-| Text Alignment | Left, center, or right alignment |
-| Scroll Behavior | Smooth or instant scrolling |
-
-### Karaoke Mode
-
-| Setting | Description |
-|---------|-------------|
-| Highlight Style | Word or syllable-based highlighting |
-| Highlight Color | Color for the current word/syllable |
-| Animation Speed | Transition speed for highlights |
-
-### Color Theme
-
-| Setting | Description |
-|---------|-------------|
-| Primary Color | Main accent color |
-| Background | Background style and opacity |
-| Text Color | Lyrics text color |
-| Secondary Text | Translation/phonetic text color |
+## 📌 설정 탭 구조 안내
+ivLyrics의 설정은 크게 다음과 같은 탭으로 나뉘어 있습니다.
+- **일반 (General)**: 언어 설정, 데스크탑 오버레이, 플레이바 설정
+- **외관 (Appearance)**: 레이아웃, 배경, 텍스트 스타일, 시각 효과
+- **동작 (Behavior)**: 자동 스크롤, 애니메이션, 번역 동작
+- **가사 제공자 (Lyrics Providers)**: 노래방/싱크/일반 가사를 어디서 가져올지 결정
+- **AI 제공자 (AI Providers)**: 자동 번역 및 로마자 변환 처리를 돕는 AI 모델 관리
+- **고급 (Advanced)**: 디버그 모드, 캐시 삭제 등
 
 ---
 
-## Translation Settings
+## 1. 일반 설정 (General)
 
-### General
+### 기본 & 시스템
+* **언어 (Language)**: ivLyrics UI의 표시 언어를 변경합니다.
+* **번역 대상 언어**: 자동 번역 시, 가사가 번역될 최종 언어를 선택할 수 있습니다. (기본값: 인터페이스 언어와 동일)
+* **데스크탑 오버레이 (Desktop Overlay)**: 다른 화면 위로 가사를 띄울 수 있도록 별도의 데스크탑 앱과 연동합니다. 설정 시 연동 포트(1024-65535)를 지정할 수 있습니다.
+* **플레이바 버튼 (Play Bar Button)**: 스포티파이 하단 플레이바에 ivLyrics 접근 버튼을 배치할지 선택합니다. (일반 창 / 전체 화면 진입 중 선택 가능)
 
-| Setting | Description |
-|---------|-------------|
-| Target Language | Language to translate lyrics into |
-| Auto Translate | Automatically translate when playing foreign songs |
-| Show Original | Display original lyrics alongside translation |
-
-### Phonetic
-
-| Setting | Description |
-|---------|-------------|
-| Enable Phonetic | Show romanization for supported languages |
-| Furigana | Display furigana for Japanese (hiragana above kanji) |
+### 헬퍼 연동
+* **헬퍼 프로그램 연동 (Video Helper & Lyrics Helper)**: 백그라운드 유튜브 재생 제한 우회 및 서드파티 프로그램으로의 가사 전파를 돕는 별도 헬퍼 프로그램과의 연결을 켜거나 끕니다.
 
 ---
 
-## AI Providers
+## 2. 외관 설정 (Appearance)
 
-Configure AI services for translation and phonetic notation.
+외관 설정에서는 폰트부터 색상, 배경의 블러까지 섬세하게 다룰 수 있습니다.
 
-### Available Providers
+### 배경 설정
+* **앨범 커버 배경 (Gradient Background)**: 재생 중인 앨범 아트를 배경으로 깐 뒤 은은한 효과를 줍니다.
+* **비디오 배경 (Video Background)**: 노래 메타데이터를 기반으로 유튜브 비디오를 백그라운드에서 재생합니다. (비디오 화면 채우기, 블러 강도 지정 가능)
+* **단색 배경 설정**: 사용자 지정 컬러를 가사뷰의 배경 테마로 고정합니다.
 
-| Provider | Features | API Key Required |
-|----------|----------|------------------|
-| Gemini | Translation, Phonetic, Metadata, TMI | Yes (Free tier available) |
-| ChatGPT | Translation, Phonetic, Metadata, TMI | Yes |
-| Claude | Translation, Phonetic, Metadata | Yes |
-| Groq | Translation, Phonetic | Yes |
-| OpenRouter | Translation, Phonetic | Yes |
-| Perplexity | Translation, Phonetic | Yes |
-| Pollinations | Translation, Phonetic | No |
-
-### Provider Settings
-
-For each provider:
-1. Enable/disable the provider
-2. Enter API key (if required)
-3. Select model variant
-4. Choose enabled capabilities
-
-### Capabilities
-
-| Capability | Description |
-|------------|-------------|
-| Translation | Translate lyrics to target language |
-| Phonetic/Pronunciation | Convert to romanized text |
-| Metadata | Translate song title and artist name |
-| TMI (Track Music Info) | Generate interesting facts about the song |
+### 텍스트 및 시각 효과 (Typography & Visuals)
+* **원문 / 번역문 / 발음 스타일 세부 조작**: 각 문자 구성(원문, 발음 기호, 번역문)별로 독립적으로 **폰트 패밀리**, **크기**, **두께**, **투명도**, **간격**을 지정할 수 있습니다.
+* **일본어 표기 변환 (Japanese Conversion)**: 일본어 텍스트에 대해 로마자, 후리가나(요미가나), 히라가나, 가타카나로 변환할지 상세하게 결정합니다. 
+* **텍스트 그림자 (Text Shadow)**: 가독성 향상을 위한 그림자를 켜고 끕니다.
 
 ---
 
-## Lyrics Providers
+## 3. 동작 설정 (Behavior)
 
-Configure where lyrics are fetched from.
+가사가 표시되는 애니메이션이나 부가적인 인터랙션을 제어합니다.
 
-### Available Providers
-
-| Provider | Karaoke | Synced | Unsynced |
-|----------|---------|--------|----------|
-| Spotify | Yes | Yes | No |
-| LRCLIB | No | Yes | Yes |
-
-### Provider Priority
-
-Drag providers to reorder priority. The first provider that returns lyrics will be used.
-
-### ivLyrics Sync
-
-When enabled, community-contributed sync data can enhance synced lyrics to karaoke mode.
+### 재생 및 표시 동작
+* **가사 모드 (Lyrics Mode)**: 우선순위를 둘 가사 형태를 고릅니다. (가라오케, 싱크, 비싱크)
+* **조명 모드 (Highlight Mode)**: 지금 재생되는 노래방 라인만 밝게, 나머지는 희미하게 만들어 몰입감을 주는 기능입니다. (하이라이트 강도, 페이드아웃 블러 조절 가능)
+* **자동 자동 스크롤**: 가사를 수동으로 움직인 후, 5초 뒤 다시 재생 지점으로 돌아갈지 여부를 허용합니다.
+* **리드 카운트 다운**: 노래방 모드 시작 전 간주 중 점(•)으로 박자를 알려줄지, 숫자 구음으로 표시할지 정합니다.
 
 ---
 
-## Keyboard Shortcuts
+## 4. 제공자 관리 (Providers)
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| Fullscreen Toggle | `F12` | Enter/exit fullscreen mode |
-| TV Mode Toggle | `T` | Toggle TV mode (fullscreen only) |
+### 가사 제공자 (Lyrics Providers)
+* 우선순위를 조정하려면 제공자(Spotify 기본 제공, LRCLIB 등)의 순서를 위아래로 당겨서 배치합니다. 맨 위쪽 제공자부터 가사를 탐색합니다.
+* 각 제공자마다 `노래방`, `싱크`, `비싱크` 3종류 중 어떤 것을 허용할 지 끌 수 있어 고도로 세팅할 수 있습니다. 
 
----
-
-## Advanced Settings
-
-### Cache
-
-| Setting | Description |
-|---------|-------------|
-| Clear Lyrics Cache | Remove cached lyrics data |
-| Clear Translation Cache | Remove cached translations |
-| Clear All Cache | Remove all cached data |
-
-### Debug
-
-| Setting | Description |
-|---------|-------------|
-| Enable Debug Mode | Show additional debug information |
-| API Tracker | View API request/response logs |
-
-### Reset
-
-| Setting | Description |
-|---------|-------------|
-| Reset Settings | Restore all settings to defaults |
-| Reset Tutorial | Show the setup wizard again |
+### AI 제공자 (AI Providers)
+* **API Key 설정**: 이 뷰에서 당신의 Gemini / Claude / ChatGPT 등 AI API 키를 입력할 수 있습니다.
+* 각 제공자가 할당받을 작업(**번역**, **메타데이터 정보 추출**, **TMI 생성**)을 활성화하거나 끌 수 있으며, 제공자별 우선순위 조정도 가사 제공자와 동일하게 지원합니다.
 
 ---
 
-## Tips
+## 5. 고급 설정 (Advanced)
 
-1. **Performance**: If lyrics scroll slowly, try reducing animation effects
-2. **API Costs**: Use Gemini's free tier or Pollinations to avoid API costs
-3. **Accuracy**: Different AI providers may produce different translation quality
-4. **Offline**: Cached lyrics and translations work offline
-
----
-
-## Related
-
-- [Features Guide](Features-Guide) - Explore all features
-- [Troubleshooting](Troubleshooting) - Solve common issues
+* **트랙 싱크 정보 (Track Sync Data)**: 내가 직접 로컬에서 앞당기거나 늦춘 오프셋(Offset) 커스텀 데이터들을 관리하고 적용합니다.
+* **커스텀 데이터베이스**: ivLyrics가 사용할 데이터 서버 URL을 임의로 연결할 수 있습니다.
+* **디버그 모드**: 오류가 발생할 시 원인 파악을 위해 자세한 로그를 콘솔에 남길지 여부를 설정합니다.
+* **캐시 관리**: 로컬에 임시 저장된 (번역 결과물 및 가사) 데이터를 모두 지워서 용량을 확보하고 초기화합니다.
